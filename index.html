@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamHome — Real Estate Listing Platform</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 360px;
+      background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.55)),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80")
+          center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      padding: 0 20px 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      color: #f1f5f9;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      max-width: 860px;
+      margin: -32px auto 36px;
+      position: relative;
+      z-index: 10;
+      padding: 0 16px;
+    }
+
+    .search-box {
+      background: var(--white);
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 8px;
+    }
+
+    .search-box select {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+    }
+
+    .search-box button {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+
+    /* Latest Properties */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .property-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .property-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .property-info {
+      padding: 12px;
+    }
+
+    .property-price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .property-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin: 2px 0;
+    }
+
+    .property-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Secondary Header Bar */
+    .sub-navbar {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-top: 10px;
+    }
+
+    /* Featured Agents */
+    .agents-section {
+      background: var(--bg-light);
+    }
+
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .agent-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .agent-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 10px;
+      display: block;
+      border: 2px solid #dbeafe;
+    }
+
+    .agent-name {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .agent-role {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .agent-bio {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Why Choose Us */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 12px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .feature-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Stats Banner */
+    .stats-banner {
+      background: var(--primary);
+      color: var(--white);
+      padding: 24px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      opacity: 0.92;
+    }
+
+    /* Blog Section */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .blog-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--white);
+    }
+
+    .blog-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .blog-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .search-box {
+        grid-template-columns: 1fr;
+      }
+      .properties-grid,
+      .agents-grid,
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid,
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">DreamHome</a>
+      <nav class="nav-links">
+        <a href="#properties">Properties</a>
+        <a href="#agents">Agents</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <h1>Find Your Home</h1>
+      <p>Discover the best properties for sale and rent</p>
+    </div>
+  </section>
+
+  <!-- Search Filter Bar -->
+  <div class="search-wrapper">
+    <form class="search-box" id="filterForm">
+      <select id="locationFilter" aria-label="Location">
+        <option value="">Location</option>
+        <option value="Beverly Hills">Beverly Hills</option>
+        <option value="Downtown">Downtown</option>
+        <option value="Austin">Austin</option>
+      </select>
+
+      <select id="priceFilter" aria-label="Price">
+        <option value="">Price</option>
+        <option value="500000">Up to $500,000</option>
+        <option value="1000000">Up to $1,000,000</option>
+        <option value="2500000">Up to $2,500,000</option>
+      </select>
+
+      <select id="bedroomsFilter" aria-label="Bedrooms">
+        <option value="">Bedrooms</option>
+        <option value="2">2+ Beds</option>
+        <option value="3">3+ Beds</option>
+        <option value="4">4+ Beds</option>
+      </select>
+
+      <select id="typeFilter" aria-label="Type">
+        <option value="">Type</option>
+        <option value="Villa">Villa</option>
+        <option value="Apartment">Apartment</option>
+        <option value="House">House</option>
+      </select>
+
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <!-- Latest Properties -->
+  <section id="properties">
+    <div class="container">
+      <h2 class="section-title">Latest Properties</h2>
+      <div class="properties-grid" id="propertiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Secondary Navigation Strip -->
+  <div class="sub-navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">DreamHome</a>
+      <nav class="nav-links">
+        <a href="#properties">Properties</a>
+        <a href="#agents">Agents</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Featured Agents -->
+  <section id="agents" class="agents-section">
+    <div class="container">
+      <h2 class="section-title">Featured Agents</h2>
+      <div class="agents-grid">
+        <div class="agent-card">
+          <img
+            class="agent-avatar"
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80"
+            alt="John Carter"
+          />
+          <div class="agent-name">John Carter</div>
+          <div class="agent-role">Senior Agent</div>
+          <p class="agent-bio">10+ years of experience in luxury properties</p>
+        </div>
+
+        <div class="agent-card">
+          <img
+            class="agent-avatar"
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+            alt="Emily Stone"
+          />
+          <div class="agent-name">Emily Stone</div>
+          <div class="agent-role">Property Specialist</div>
+          <p class="agent-bio">Expert in family homes and apartments</p>
+        </div>
+
+        <div class="agent-card">
+          <img
+            class="agent-avatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+            alt="Michael Lee"
+          />
+          <div class="agent-name">Michael Lee</div>
+          <div class="agent-role">Investment Advisor</div>
+          <p class="agent-bio">Specialist in commercial and investment properties</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="why-us">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <div class="feature-title">Trusted Experts</div>
+          <p class="feature-desc">Our agents are certified and highly experienced</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎧</div>
+          <div class="feature-title">24/7 Support</div>
+          <p class="feature-desc">We are always available to assist you</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <div class="feature-title">Wide Selection</div>
+          <p class="feature-desc">Find properties that match your needs and budget</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🏷️</div>
+          <div class="feature-title">Best Deals</div>
+          <p class="feature-desc">Get the best prices and exclusive offers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Banner -->
+  <div class="stats-banner">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-number">1,200+</div>
+        <div class="stat-label">Properties Sold</div>
+      </div>
+      <div>
+        <div class="stat-number">350</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="stat-number">15</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-number">30</div>
+        <div class="stat-label">Expert Agents</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Latest Blog Posts -->
+  <section id="blog">
+    <div class="container">
+      <h2 class="section-title">Latest Blog Posts</h2>
+      <div class="blog-grid">
+        <article class="blog-card">
+          <h3>First-Time Homebuyer Checklist</h3>
+          <p>Key steps to prepare your budget, pre-approval, and inspection before closing.</p>
+        </article>
+        <article class="blog-card">
+          <h3>Top Neighborhoods for Families</h3>
+          <p>Explore quiet streets, top-rated schools, and parks across top cities.</p>
+        </article>
+        <article class="blog-card">
+          <h3>Smart Home Upgrades That Add Value</h3>
+          <p>Practical improvements that boost comfort and resale appeal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const properties = [
+      {
+        id: 1,
+        title: "Modern Hillside Villa",
+        location: "Beverly Hills",
+        price: 1850000,
+        bedrooms: 4,
+        type: "Villa",
+        image:
+          "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        title: "Bright City Kitchen Loft",
+        location: "Downtown",
+        price: 460000,
+        bedrooms: 2,
+        type: "Apartment",
+        image:
+          "https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        title: "Cozy Study & Family Residence",
+        location: "Austin",
+        price: 690000,
+        bedrooms: 3,
+        type: "House",
+        image:
+          "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const grid = document.getElementById("propertiesGrid");
+    const form = document.getElementById("filterForm");
+
+    function renderProperties(list) {
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">No properties match your selected filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map(
+          (item) => `
+          <div class="property-card">
+            <img src="${item.image}" alt="${item.title}" />
+            <div class="property-info">
+              <div class="property-price">$${item.price.toLocaleString()}</div>
+              <div class="property-name">${item.title}</div>
+              <div class="property-meta">${item.location} • ${item.bedrooms} Beds • ${item.type}</div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const loc = document.getElementById("locationFilter").value;
+      const maxPrice = Number(document.getElementById("priceFilter").value || 0);
+      const minBeds = Number(document.getElementById("bedroomsFilter").value || 0);
+      const propType = document.getElementById("typeFilter").value;
+
+      const filtered = properties.filter((p) => {
+        if (loc && p.location !== loc) return false;
+        if (maxPrice && p.price > maxPrice) return false;
+        if (minBeds && p.bedrooms < minBeds) return false;
+        if (propType && p.type !== propType) return false;
+        return true;
+      });
+
+      renderProperties(filtered);
+    });
+
+    renderProperties(properties);
+  </script>
+</body>
+</html>
